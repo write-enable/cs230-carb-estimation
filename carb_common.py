@@ -1,13 +1,3 @@
-"""
-Shared utilities for the Nutrition5k carbohydrate project (no PyTorch needed).
-
-Used by train_carb.py, llm_baseline.py and summarize_results.py:
-  * load_metadata      -> per-dish carbs, mass and ingredient ids
-  * build_splits       -> official train/test, validation carved from train
-                          (random, or grouped so incremental scans stay together)
-  * split_diagnostics  -> how many incremental-scan groups the heuristic finds
-  * carb_metrics       -> MAE plus the diabetes-oriented metrics
-"""
 import csv, glob, json, os, random
 
 import numpy as np
@@ -19,12 +9,11 @@ CAT_NAMES = ("low (<15 g)", "moderate (15-45 g)", "high (>=45 g)")
 
 # ------------------------------------------------------------------ metadata
 def load_metadata(data_root):
-    """dish_id -> {"carb", "mass", "ingr"(frozenset of ingredient ids)}.
+    # dish_id -> {"carb", "mass", "ingr"(frozenset of ingredient ids)}.
+    # Each CSV row: dish_id, total_calories, total_mass, total_fat, total_carb,
+    # total_protein, then 7 fields per ingredient (id, name, grams, cal, fat,
+    # carb, protein). Rows have different lengths, so we parse with csv.reader.
 
-    Each CSV row: dish_id, total_calories, total_mass, total_fat, total_carb,
-    total_protein, then 7 fields per ingredient (id, name, grams, cal, fat,
-    carb, protein). Rows have different lengths, so we parse with csv.reader.
-    """
     meta = {}
     paths = sorted(glob.glob(os.path.join(data_root, "metadata", "dish_metadata_cafe*.csv")))
     if not paths:
@@ -56,7 +45,7 @@ def find_split_file(data_root, which):
 
 
 def dish_time(dish_id):
-    """Dish ids look like 'dish_1556572657' (a Unix timestamp)."""
+    # Dish ids look like 'dish_1556572657' (a Unix timestamp).
     try:
         return int(dish_id.split("_")[-1])
     except ValueError:
@@ -65,13 +54,13 @@ def dish_time(dish_id):
 
 # ------------------------------------------------------------------ grouping
 def group_incremental_scans(ids, meta, gap_sec=900):
-    """Heuristic grouping of incremental scans of the same plate.
+    # Heuristic grouping of incremental scans of the same plate.
 
-    Consecutive dishes (sorted by timestamp) are put in the same group when
-    they were scanned within `gap_sec` seconds of each other AND the earlier
-    dish's ingredient set is contained in the later one's, i.e. the later scan
-    looks like the same plate with food added. Returns a list of groups.
-    """
+    # Consecutive dishes (sorted by timestamp) are put in the same group when
+    # they were scanned within `gap_sec` seconds of each other AND the earlier
+    # dish's ingredient set is contained in the later one's, i.e. the later scan
+    # looks like the same plate with food added. Returns a list of groups.
+
     timed = sorted((d for d in ids if dish_time(d) is not None), key=dish_time)
     untimed = [d for d in ids if dish_time(d) is None]
     groups, cur = [], []
@@ -99,13 +88,13 @@ def has_image(data_root, dish_id, need_depth=False):
 
 def build_splits(data_root, val_mode="grouped", val_frac=0.2, split_seed=0,
                  gap_sec=900, need_depth=False):
-    """Returns meta, train_ids, val_ids, test_ids.
+    # Returns meta, train_ids, val_ids, test_ids.
 
-    test  = official test split (never touched until the end)
-    train/val = official train split, divided either
-        "random":  dish by dish (incremental scans can leak into val), or
-        "grouped": group by group (scans of one plate stay on one side).
-    """
+    # test  = official test split (never touched until the end)
+    # train/val = official train split, divided either
+    #     "random":  dish by dish (incremental scans can leak into val), or
+    #     "grouped": group by group (scans of one plate stay on one side).
+    
     meta = load_metadata(data_root)
     keep = lambda ids: [d for d in ids if d in meta and has_image(data_root, d, need_depth)]
     train_all = keep(read_ids(find_split_file(data_root, "train")))
@@ -128,12 +117,12 @@ def build_splits(data_root, val_mode="grouped", val_frac=0.2, split_seed=0,
 
 
 def split_diagnostics(data_root, gap_sec=900):
-    """Prints how the grouping heuristic behaves, as a sanity check.
+    # Prints how the grouping heuristic behaves, as a sanity check.
 
-    If the heuristic is sensible, groups should almost never straddle the
-    official train/test split, because the official split keeps scans of a
-    plate together.
-    """
+    # If the heuristic is sensible, groups should almost never straddle the
+    # official train/test split, because the official split keeps scans of a
+    # plate together.
+    
     meta = load_metadata(data_root)
     keep = lambda ids: [d for d in ids if d in meta and has_image(data_root, d)]
     tr = set(keep(read_ids(find_split_file(data_root, "train"))))

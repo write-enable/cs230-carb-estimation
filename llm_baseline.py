@@ -1,22 +1,3 @@
-"""
-Zero-shot multimodal LLM baseline: ask a general-purpose model to estimate the
-carbohydrates in each official test image, with no training on Nutrition5k.
-
-Two providers:
-  --provider bedrock    (default) Amazon Bedrock through boto3's Converse API, so the
-                        same code works for any Bedrock vision model (Claude, Amazon
-                        Nova, Llama, ...). Needs AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
-                        and AWS_REGION in the environment; --model is the model ID or
-                        inference-profile ID copied from the Bedrock console.
-  --provider anthropic  the Anthropic API directly (needs ANTHROPIC_API_KEY).
-The run is resumable: finished dishes are skipped on restart.
-
-  python llm_baseline.py --data_root /content/data --model <bedrock model id> --out_dir results/llm_x --limit 20
-  python llm_baseline.py --data_root /content/data --model <bedrock model id> --out_dir results/llm_x
-
-Writes test_predictions.csv (+ raw_responses.jsonl) and metrics.json in the
-same format as train_carb.py, so summarize_results.py picks it up.
-"""
 import argparse, base64, csv, io, json, os, re, sys, time
 
 import numpy as np

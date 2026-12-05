@@ -1,17 +1,3 @@
-"""
-Collect every finished run (results/*/metrics.json) into tables and figures.
-
-  python summarize_results.py --results_dir results --main_run r18_ft_s0
-
-Writes to <results_dir>/summary/:
-  all_runs.csv            one row per run, all metrics
-  seed_summary.csv        mean and std over seeds for configs run with several seeds
-  table_main.tex          LaTeX table: baselines, Nutrition5k paper, LLM, all model runs
-  scatter_<run>.pdf       predicted vs. true carbs on the test set (+ LLM if available)
-  error_by_category.pdf   test MAE and signed error per carbohydrate category
-  val_curves.pdf          validation MAE per epoch for the model runs
-  split_gap.pdf           validation vs. test MAE, random vs. grouped validation split
-"""
 import argparse, glob, json, os, sys
 
 import numpy as np

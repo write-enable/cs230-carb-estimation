@@ -1,22 +1,19 @@
-"""
-CS230: predict total carbohydrate (g) of a meal from an overhead image (Nutrition5k).
+# One run = one experiment. Everything an experiment needs is set by flags:
+#   --backbone        resnet18 | resnet34 | resnet50 | efficientnet_b0 | convnext_tiny | mobilenet_v3_large
+#   --scratch         random-initialize the backbone instead of ImageNet weights
+#   --freeze_backbone keep backbone weights fixed, train only the regression head
+#   --hidden          size of the head's hidden layer (0 = a single linear layer)
+#   --val_mode        grouped (default: scans of one plate stay together) | random
+#   --input           rgb (default) | rgbd (needs depth_raw.png, adds depth as a 4th channel)
 
-One run = one experiment. Everything an experiment needs is set by flags:
-  --backbone        resnet18 | resnet34 | resnet50 | efficientnet_b0 | convnext_tiny | mobilenet_v3_large
-  --scratch         random-initialize the backbone instead of ImageNet weights
-  --freeze_backbone keep backbone weights fixed, train only the regression head
-  --hidden          size of the head's hidden layer (0 = a single linear layer)
-  --val_mode        grouped (default: scans of one plate stay together) | random
-  --input           rgb (default) | rgbd (needs depth_raw.png, adds depth as a 4th channel)
+# Outputs in --out_dir:
+#   config.json, history.csv, val_predictions.csv, test_predictions.csv,
+#   metrics.json (written last, so its presence means the run finished).
 
-Outputs in --out_dir:
-  config.json, history.csv, val_predictions.csv, test_predictions.csv,
-  metrics.json (written last, so its presence means the run finished).
+# Example:
+#   python train_carb.py --data_root /content/data --out_dir results/r18_ft
+#   python train_carb.py --data_root /content/data --split_stats_only
 
-Example:
-  python train_carb.py --data_root /content/data --out_dir results/r18_ft
-  python train_carb.py --data_root /content/data --split_stats_only
-"""
 import argparse, copy, csv, os, random, sys, time
 
 import numpy as np
@@ -53,11 +50,11 @@ def load_depth(path):
 
 
 def build_cache(ids, data_root, use_depth, cache_dir):
-    """Decode and resize every image once and keep them in memory (uint8).
+    # Decode and resize every image once and keep them in memory (uint8).
 
-    Decoding 640x480 PNGs every epoch is the main bottleneck on Colab; the
-    cache (about 0.75 GB for RGB) is also saved to disk and reused by later runs.
-    """
+    # Decoding 640x480 PNGs every epoch is the main bottleneck on Colab; the
+    # cache (about 0.75 GB for RGB) is also saved to disk and reused by later runs.
+    
     os.makedirs(cache_dir, exist_ok=True)
     path = os.path.join(cache_dir, f"cache_{'rgbd' if use_depth else 'rgb'}_{H}x{W}.pt")
     if os.path.exists(path):
@@ -83,9 +80,9 @@ COLOR_JITTER = T.ColorJitter(0.1, 0.1, 0.1)
 
 
 def augment(x):
-    """x: float CxHxW in [0,1]. Flips and small rotations (no crops: cropping
-    would remove food and change the apparent portion size). The same geometric
-    transform is applied to the depth channel; color jitter only to RGB."""
+    # x: float CxHxW in [0,1]. Flips and small rotations (no crops: cropping
+    # would remove food and change the apparent portion size). The same geometric
+    # transform is applied to the depth channel; color jitter only to RGB.
     if random.random() < 0.5:
         x = x.flip(-1)
     if random.random() < 0.5:
@@ -141,8 +138,8 @@ def build_backbone(name, pretrained):
 
 
 def expand_first_conv_to_rgbd(model):
-    """Replace the first 3-channel conv with a 4-channel one. RGB weights are
-    copied; the depth channel starts as the mean of the RGB filters."""
+    # Replace the first 3-channel conv with a 4-channel one. RGB weights are
+    # copied; the depth channel starts as the mean of the RGB filters.
     for name, mod in model.named_modules():
         if isinstance(mod, nn.Conv2d) and mod.in_channels == 3:
             new = nn.Conv2d(4, mod.out_channels, mod.kernel_size, mod.stride, mod.padding,
