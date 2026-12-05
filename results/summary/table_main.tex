@@ -1,0 +1,30 @@
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{llccccc}
+    \toprule
+    Method & Input & Val.\ MAE & Test MAE & Within 15\,g (\%) & Signed err. & Cat.\ acc.\ (\%) \\
+    \midrule
+    Constant: training mean & --- & 13.36 & 13.71 & 60.7 & -0.44 & 40.0 \\
+    Constant: training median & --- & 12.79 & 13.38 & 72.8 & -4.11 & 40.0 \\
+    \midrule
+    Nutrition5k: mean baseline$^\dagger$ & --- & --- & 12.5 & --- & --- & --- \\
+    Nutrition5k: direct prediction$^\dagger$ & RGB & --- & 6.1 & --- & --- & --- \\
+    Nutrition5k: depth as 4th channel$^\dagger$ & RGB-D & --- & 4.6 & --- & --- & --- \\
+    \midrule
+    LLM zero-shot (us.amazon.nova-2-lite-v1:0) & RGB & --- & 14.81 & 62.3 & +11.32 & 56.4 \\
+    \textbf{convnext\_tiny, ImageNet, fine-tuned (3 seeds)} & RGB & 6.33$\pm$0.13 & 5.24$\pm$0.20 & 91.8 & -2.01 & 83.0 \\
+    resnet50, ImageNet, fine-tuned & RGB & 6.40 & 5.44 & 92.5 & -2.13 & 82.2 \\
+    resnet18, ImageNet, fine-tuned, head linear & RGB & 7.04 & 5.54 & 91.9 & -1.83 & 81.7 \\
+    efficientnet\_b0, ImageNet, fine-tuned & RGB & 6.94 & 5.61 & 91.7 & -1.58 & 82.4 \\
+    resnet18, ImageNet, fine-tuned, head 256 & RGB & 6.83 & 5.64 & 90.3 & -2.45 & 83.2 \\
+    resnet34, ImageNet, fine-tuned & RGB & 6.41 & 5.66 & 91.7 & -2.24 & 84.0 \\
+    resnet18, ImageNet, fine-tuned (3 seeds) & RGB & 7.00$\pm$0.13 & 5.85$\pm$0.25 & 90.7 & -2.52 & 80.9 \\
+    resnet18, ImageNet, fine-tuned [random val split] & RGB & 4.54 & 5.99 & 90.1 & -2.30 & 80.5 \\
+    resnet18, ImageNet, frozen & RGB & 8.88 & 8.03 & 83.8 & -3.87 & 71.2 \\
+    resnet18, random init, fine-tuned & RGB & 9.10 & 8.76 & 83.0 & -2.96 & 71.0 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Carbohydrate prediction on the official test split (MAE and signed error in grams; signed error $<0$ means under-estimation). $^\dagger$Reported by the Nutrition5k paper on its own test images; not directly comparable.}
+  \label{tab:results}
+\end{table}

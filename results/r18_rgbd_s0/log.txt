@@ -1,0 +1,23 @@
+[grouped split] train 2204  val 551  test 507
+train carbs: mean 19.25 g, std 15.88 g, median 15.57 g
+Building image cache for 3262 dishes (one-time, a few minutes)...
+  500/3262
+  1000/3262
+  1500/3262
+  2000/3262
+Traceback (most recent call last):
+  File "/content/drive/MyDrive/Nutrition5k/cs230_carb/train_carb.py", line 355, in <module>
+    main()
+    ~~~~^^
+  File "/content/drive/MyDrive/Nutrition5k/cs230_carb/train_carb.py", line 247, in main
+    cache = build_cache(sorted(set(tr) | set(va) | set(te)), args.data_root, use_depth,
+                        args.cache_dir or os.path.join(args.data_root, "cache"))
+  File "/content/drive/MyDrive/Nutrition5k/cs230_carb/train_carb.py", line 74, in build_cache
+    x[i, 3:] = load_depth(os.path.join(img_root, d, "depth_raw.png"))
+               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/drive/MyDrive/Nutrition5k/cs230_carb/train_carb.py", line 49, in load_depth
+    d = np.asarray(Image.open(path)).astype(np.float32)
+                   ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/PIL/Image.py", line 3580, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file '/content/data/imagery/realsense_overhead/dish_1564159636/depth_raw.png'

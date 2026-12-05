@@ -1,0 +1,35 @@
+[grouped split] train 2204  val 551  test 507
+train carbs: mean 19.25 g, std 15.88 g, median 15.57 g
+Loaded image cache /content/cache/cache_rgb_240x320.pt
+Baseline [train_mean] val MAE 13.36 g | test MAE 13.71 g
+Baseline [train_median] val MAE 12.79 g | test MAE 13.38 g
+Downloading: "https://download.pytorch.org/models/resnet50-11ad3fa6.pth" to /root/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth
+  0%|          | 0.00/97.8M [00:00<?, ?B/s] 11%|█▏        | 11.1M/97.8M [00:00<00:00, 116MB/s] 29%|██▉       | 28.1M/97.8M [00:00<00:00, 152MB/s] 46%|████▌     | 45.0M/97.8M [00:00<00:00, 163MB/s] 64%|██████▍   | 62.4M/97.8M [00:00<00:00, 170MB/s] 81%|████████  | 79.1M/97.8M [00:00<00:00, 172MB/s] 98%|█████████▊| 95.6M/97.8M [00:00<00:00, 169MB/s]100%|██████████| 97.8M/97.8M [00:00<00:00, 164MB/s]
+resnet50 (ImageNet, rgb) params 23.77M, trainable 23.77M
+epoch  1  train loss 0.2298  val MAE 9.04 g  (22s)  *
+epoch  2  train loss 0.1194  val MAE 7.70 g  (18s)  *
+epoch  3  train loss 0.0876  val MAE 7.31 g  (18s)  *
+epoch  4  train loss 0.0681  val MAE 7.20 g  (17s)  *
+epoch  5  train loss 0.0639  val MAE 7.74 g  (17s)
+epoch  6  train loss 0.0501  val MAE 7.61 g  (17s)
+epoch  7  train loss 0.0471  val MAE 6.95 g  (17s)  *
+epoch  8  train loss 0.0428  val MAE 7.03 g  (17s)
+epoch  9  train loss 0.0363  val MAE 6.78 g  (17s)  *
+epoch 10  train loss 0.0337  val MAE 6.77 g  (17s)  *
+epoch 11  train loss 0.0325  val MAE 6.55 g  (17s)  *
+epoch 12  train loss 0.0300  val MAE 6.61 g  (18s)
+epoch 13  train loss 0.0277  val MAE 6.48 g  (18s)  *
+epoch 14  train loss 0.0247  val MAE 6.40 g  (17s)  *
+epoch 15  train loss 0.0225  val MAE 6.59 g  (17s)
+epoch 16  train loss 0.0239  val MAE 6.53 g  (17s)
+epoch 17  train loss 0.0195  val MAE 6.54 g  (17s)
+epoch 18  train loss 0.0194  val MAE 6.52 g  (17s)
+epoch 19  train loss 0.0171  val MAE 6.48 g  (17s)
+epoch 20  train loss 0.0176  val MAE 6.50 g  (17s)
+epoch 21  train loss 0.0172  val MAE 6.58 g  (17s)
+epoch 22  train loss 0.0155  val MAE 6.52 g  (17s)
+epoch 23  train loss 0.0164  val MAE 6.55 g  (17s)
+epoch 24  train loss 0.0168  val MAE 6.48 g  (18s)
+epoch 25  train loss 0.0150  val MAE 6.53 g  (17s)
+
+Best epoch 14 | val MAE 6.40 g | test MAE 5.44 g (27.6%) | within 15 g 92.5% | category acc 82.2% | signed err -2.13 g | 7.3 min

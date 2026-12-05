@@ -1,0 +1,35 @@
+[grouped split] train 2204  val 551  test 507
+train carbs: mean 19.25 g, std 15.88 g, median 15.57 g
+Loaded image cache /content/cache/cache_rgb_240x320.pt
+Baseline [train_mean] val MAE 13.36 g | test MAE 13.71 g
+Baseline [train_median] val MAE 12.79 g | test MAE 13.38 g
+Downloading: "https://download.pytorch.org/models/resnet18-f37072fd.pth" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+  0%|          | 0.00/44.7M [00:00<?, ?B/s] 28%|██▊       | 12.6M/44.7M [00:00<00:00, 132MB/s] 68%|██████▊   | 30.4M/44.7M [00:00<00:00, 164MB/s]100%|██████████| 44.7M/44.7M [00:00<00:00, 169MB/s]
+resnet18 (ImageNet, rgb) params 11.24M, trainable 11.24M
+epoch  1  train loss 0.2596  val MAE 8.11 g  (17s)  *
+epoch  2  train loss 0.1582  val MAE 8.17 g  (14s)
+epoch  3  train loss 0.1320  val MAE 7.82 g  (14s)  *
+epoch  4  train loss 0.1205  val MAE 7.92 g  (14s)
+epoch  5  train loss 0.1032  val MAE 8.46 g  (13s)
+epoch  6  train loss 0.0964  val MAE 7.80 g  (13s)  *
+epoch  7  train loss 0.0921  val MAE 7.71 g  (13s)  *
+epoch  8  train loss 0.0828  val MAE 8.21 g  (14s)
+epoch  9  train loss 0.0806  val MAE 8.04 g  (14s)
+epoch 10  train loss 0.0705  val MAE 7.40 g  (14s)  *
+epoch 11  train loss 0.0655  val MAE 7.42 g  (14s)
+epoch 12  train loss 0.0649  val MAE 7.46 g  (13s)
+epoch 13  train loss 0.0591  val MAE 7.21 g  (13s)  *
+epoch 14  train loss 0.0586  val MAE 7.17 g  (14s)  *
+epoch 15  train loss 0.0471  val MAE 7.56 g  (14s)
+epoch 16  train loss 0.0450  val MAE 7.26 g  (14s)
+epoch 17  train loss 0.0450  val MAE 7.15 g  (14s)  *
+epoch 18  train loss 0.0427  val MAE 7.09 g  (14s)  *
+epoch 19  train loss 0.0377  val MAE 7.02 g  (13s)  *
+epoch 20  train loss 0.0425  val MAE 7.00 g  (13s)  *
+epoch 21  train loss 0.0375  val MAE 7.00 g  (13s)
+epoch 22  train loss 0.0361  val MAE 7.02 g  (14s)
+epoch 23  train loss 0.0387  val MAE 7.01 g  (14s)
+epoch 24  train loss 0.0383  val MAE 7.03 g  (14s)
+epoch 25  train loss 0.0401  val MAE 6.99 g  (14s)  *
+
+Best epoch 25 | val MAE 6.99 g | test MAE 5.56 g (28.3%) | within 15 g 92.1% | category acc 81.7% | signed err -1.60 g | 5.7 min

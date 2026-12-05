@@ -1,0 +1,35 @@
+[grouped split] train 2204  val 551  test 507
+train carbs: mean 19.25 g, std 15.88 g, median 15.57 g
+Loaded image cache /content/cache/cache_rgb_240x320.pt
+Baseline [train_mean] val MAE 13.36 g | test MAE 13.71 g
+Baseline [train_median] val MAE 12.79 g | test MAE 13.38 g
+Downloading: "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth" to /root/.cache/torch/hub/checkpoints/efficientnet_b0_rwightman-7f5810bc.pth
+  0%|          | 0.00/20.5M [00:00<?, ?B/s] 64%|██████▎   | 13.0M/20.5M [00:00<00:00, 136MB/s]100%|██████████| 20.5M/20.5M [00:00<00:00, 147MB/s]
+efficientnet_b0 (ImageNet, rgb) params 4.17M, trainable 4.17M
+epoch  1  train loss 0.2377  val MAE 9.36 g  (54s)  *
+epoch  2  train loss 0.1394  val MAE 8.55 g  (16s)  *
+epoch  3  train loss 0.1192  val MAE 7.61 g  (16s)  *
+epoch  4  train loss 0.1030  val MAE 7.55 g  (16s)  *
+epoch  5  train loss 0.0894  val MAE 7.49 g  (16s)  *
+epoch  6  train loss 0.0771  val MAE 7.72 g  (16s)
+epoch  7  train loss 0.0682  val MAE 7.28 g  (16s)  *
+epoch  8  train loss 0.0695  val MAE 7.38 g  (16s)
+epoch  9  train loss 0.0573  val MAE 7.23 g  (16s)  *
+epoch 10  train loss 0.0498  val MAE 7.46 g  (16s)
+epoch 11  train loss 0.0536  val MAE 7.05 g  (16s)  *
+epoch 12  train loss 0.0454  val MAE 7.06 g  (16s)
+epoch 13  train loss 0.0441  val MAE 7.41 g  (16s)
+epoch 14  train loss 0.0409  val MAE 7.07 g  (16s)
+epoch 15  train loss 0.0416  val MAE 6.80 g  (16s)  *
+epoch 16  train loss 0.0380  val MAE 6.85 g  (16s)
+epoch 17  train loss 0.0362  val MAE 6.95 g  (16s)
+epoch 18  train loss 0.0331  val MAE 6.77 g  (16s)  *
+epoch 19  train loss 0.0330  val MAE 7.03 g  (16s)
+epoch 20  train loss 0.0334  val MAE 6.88 g  (16s)
+epoch 21  train loss 0.0336  val MAE 6.94 g  (16s)
+epoch 22  train loss 0.0300  val MAE 6.91 g  (16s)
+epoch 23  train loss 0.0278  val MAE 6.88 g  (17s)
+epoch 24  train loss 0.0294  val MAE 6.99 g  (17s)
+epoch 25  train loss 0.0295  val MAE 6.84 g  (16s)
+
+Best epoch 18 | val MAE 6.77 g | test MAE 5.84 g (29.7%) | within 15 g 90.9% | category acc 81.9% | signed err -2.32 g | 7.3 min

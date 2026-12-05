@@ -1,0 +1,33 @@
+[grouped split] train 2204  val 551  test 507
+train carbs: mean 19.25 g, std 15.88 g, median 15.57 g
+Loaded image cache /content/cache/cache_rgb_240x320.pt
+Baseline [train_mean] val MAE 13.36 g | test MAE 13.71 g
+Baseline [train_median] val MAE 12.79 g | test MAE 13.38 g
+resnet18 (ImageNet, rgb) params 11.31M, trainable 11.31M
+epoch  1  train loss 0.2850  val MAE 10.11 g  (16s)  *
+epoch  2  train loss 0.1568  val MAE 7.82 g  (13s)  *
+epoch  3  train loss 0.1373  val MAE 7.42 g  (13s)  *
+epoch  4  train loss 0.1181  val MAE 7.90 g  (13s)
+epoch  5  train loss 0.0996  val MAE 8.49 g  (14s)
+epoch  6  train loss 0.0946  val MAE 8.56 g  (14s)
+epoch  7  train loss 0.0929  val MAE 7.58 g  (14s)
+epoch  8  train loss 0.0797  val MAE 7.48 g  (14s)
+epoch  9  train loss 0.0797  val MAE 7.68 g  (13s)
+epoch 10  train loss 0.0641  val MAE 7.79 g  (13s)
+epoch 11  train loss 0.0626  val MAE 7.28 g  (13s)  *
+epoch 12  train loss 0.0633  val MAE 7.41 g  (14s)
+epoch 13  train loss 0.0581  val MAE 7.20 g  (14s)  *
+epoch 14  train loss 0.0515  val MAE 6.99 g  (14s)  *
+epoch 15  train loss 0.0473  val MAE 7.06 g  (14s)
+epoch 16  train loss 0.0494  val MAE 6.91 g  (13s)  *
+epoch 17  train loss 0.0412  val MAE 6.86 g  (13s)  *
+epoch 18  train loss 0.0390  val MAE 6.83 g  (13s)  *
+epoch 19  train loss 0.0436  val MAE 6.89 g  (14s)
+epoch 20  train loss 0.0384  val MAE 6.89 g  (14s)
+epoch 21  train loss 0.0375  val MAE 6.94 g  (14s)
+epoch 22  train loss 0.0364  val MAE 6.89 g  (14s)
+epoch 23  train loss 0.0342  val MAE 6.95 g  (13s)
+epoch 24  train loss 0.0334  val MAE 6.92 g  (12s)
+epoch 25  train loss 0.0377  val MAE 6.96 g  (14s)
+
+Best epoch 18 | val MAE 6.83 g | test MAE 5.64 g (28.6%) | within 15 g 90.3% | category acc 83.2% | signed err -2.45 g | 5.6 min

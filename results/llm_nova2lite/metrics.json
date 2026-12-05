@@ -1,0 +1,24 @@
+{
+  "config": {
+    "method": "llm_zero_shot",
+    "provider": "bedrock",
+    "model": "us.amazon.nova-2-lite-v1:0",
+    "prompt": "This is an overhead photo of a single cafeteria plate. Estimate the total carbohydrate content, in grams, of all the food on the plate. First identify each food item and estimate its weight and carbohydrates, then add them up.\n\nRespond with JSON only, no other text, in exactly this format:\n{\"items\": [{\"name\": \"...\", \"grams\": 0, \"carbs_g\": 0}], \"total_carbs_g\": 0}"
+  },
+  "n_answered": 507,
+  "n_requested": 507,
+  "n_failed": 0,
+  "test": {
+    "n": 507,
+    "mae": 14.808383406311638,
+    "percent_mae": 75.23210651825451,
+    "mean_signed_error": 11.323702499013807,
+    "within_15g_pct": 62.327416173570015,
+    "category_acc_pct": 56.41025641025641,
+    "top_quartile_threshold_g": 28.1187685,
+    "top_quartile_mae": 16.877070952755904,
+    "top_quartile_signed_error": 8.175441472440946,
+    "high_carb_n": 54,
+    "high_carb_recall_pct": 77.77777777777779
+  }
+}

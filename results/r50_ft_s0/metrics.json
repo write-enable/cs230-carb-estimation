@@ -1,0 +1,122 @@
+{
+  "config": {
+    "data_root": "/content/data",
+    "out_dir": "/content/drive/MyDrive/Nutrition5k/results_v2/r50_ft_s0",
+    "cache_dir": "/content/cache",
+    "backbone": "resnet50",
+    "scratch": false,
+    "freeze_backbone": false,
+    "hidden": 128,
+    "dropout": 0.3,
+    "input": "rgb",
+    "val_mode": "grouped",
+    "group_gap_sec": 900,
+    "epochs": 25,
+    "batch_size": 32,
+    "lr_backbone": 0.0001,
+    "lr_head": 0.001,
+    "weight_decay": 0.0001,
+    "seed": 0,
+    "split_seed": 0,
+    "num_workers": 2,
+    "no_amp": false,
+    "keep_model": false,
+    "split_stats_only": false,
+    "build_cache_only": false
+  },
+  "split_sizes": {
+    "train": 2204,
+    "val": 551,
+    "test": 507
+  },
+  "train_target_mean": 19.245646243194194,
+  "train_target_std": 15.881805728244913,
+  "best_epoch": 14,
+  "params_total": 23770433,
+  "params_trainable": 23770433,
+  "train_minutes": 7.318040684858958,
+  "val": {
+    "n": 551,
+    "mae": 6.397443977382352,
+    "percent_mae": 32.516855869912725,
+    "mean_signed_error": -2.2105386898651744,
+    "within_15g_pct": 93.82940108892922,
+    "category_acc_pct": 84.75499092558984,
+    "top_quartile_threshold_g": 25.68869972229004,
+    "top_quartile_mae": 15.285242350205131,
+    "top_quartile_signed_error": -12.904762565225795,
+    "high_carb_n": 33,
+    "high_carb_recall_pct": 36.36363636363637
+  },
+  "test": {
+    "n": 507,
+    "mae": 5.4390103591705214,
+    "percent_mae": 27.632199631924827,
+    "mean_signed_error": -2.1340833292351906,
+    "within_15g_pct": 92.50493096646942,
+    "category_acc_pct": 82.24852071005917,
+    "top_quartile_threshold_g": 28.1187686920166,
+    "top_quartile_mae": 11.432834001976675,
+    "top_quartile_signed_error": -10.457952071362593,
+    "high_carb_n": 54,
+    "high_carb_recall_pct": 37.03703703703704
+  },
+  "baselines": {
+    "train_mean": {
+      "val": {
+        "n": 551,
+        "mae": 13.358928817322736,
+        "percent_mae": 67.90061226605424,
+        "mean_signed_error": -0.4285928711433734,
+        "within_15g_pct": 71.50635208711434,
+        "category_acc_pct": 43.37568058076225,
+        "top_quartile_threshold_g": 25.6886995,
+        "top_quartile_mae": 26.073400568400007,
+        "top_quartile_signed_error": -26.073400568400007,
+        "high_carb_n": 33,
+        "high_carb_recall_pct": 0.0
+      },
+      "test": {
+        "n": 507,
+        "mae": 13.705350087203827,
+        "percent_mae": 69.62828617680297,
+        "mean_signed_error": -0.4379490881667522,
+        "within_15g_pct": 60.74950690335306,
+        "category_acc_pct": 40.03944773175542,
+        "top_quartile_threshold_g": 28.1187685,
+        "top_quartile_mae": 25.33088078830187,
+        "top_quartile_signed_error": -25.33088078830187,
+        "high_carb_n": 54,
+        "high_carb_recall_pct": 0.0
+      }
+    },
+    "train_median": {
+      "val": {
+        "n": 551,
+        "mae": 12.78892165063521,
+        "percent_mae": 65.00338628758102,
+        "mean_signed_error": -4.1030736143375695,
+        "within_15g_pct": 80.76225045372051,
+        "category_acc_pct": 43.37568058076225,
+        "top_quartile_threshold_g": 25.6886995,
+        "top_quartile_mae": 29.747881311594206,
+        "top_quartile_signed_error": -29.747881311594206,
+        "high_carb_n": 33,
+        "high_carb_recall_pct": 0.0
+      },
+      "test": {
+        "n": 507,
+        "mae": 13.382057689349113,
+        "percent_mae": 67.98584031052555,
+        "mean_signed_error": -4.112429831360948,
+        "within_15g_pct": 72.7810650887574,
+        "category_acc_pct": 40.03944773175542,
+        "top_quartile_threshold_g": 28.1187685,
+        "top_quartile_mae": 29.005361531496064,
+        "top_quartile_signed_error": -29.005361531496064,
+        "high_carb_n": 54,
+        "high_carb_recall_pct": 0.0
+      }
+    }
+  }
+}
